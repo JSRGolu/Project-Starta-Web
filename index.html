@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141715" />
+    <title>Strata — World workspace</title>
+    <link rel="stylesheet" href="./styles/ui.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 40" aria-hidden="true">
+          <path
+            d="m2 24 12-17 8 10 5-7 13 18-15-8-9 1zM3 29l13-4 9-1 14 8M5 34l12-4 9-1 11 7"
+          /></svg
+        >Strata<span class="brandline"></span><small>ENGINE</small>
+      </div>
+      <nav>
+        <button class="active" id="workspace">Workspace</button
+        ><button id="guide">Field guide <span>↗</span></button>
+      </nav>
+      <div class="online"><i></i> Engine online</div>
+    </header>
+    <main>
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow"><b></b> SIMULATION WORKSPACE</div>
+          <h1>World explorer<span>.</span></h1>
+        </div>
+        <button id="regenerate" class="primary">
+          <span aria-hidden="true">⟳</span> Regenerate world
+        </button>
+      </div>
+      <div class="dashboard">
+        <section class="scene card">
+          <div class="cardhead">
+            <h2><span class="frameicon">⌗</span> Scene viewport</h2>
+            <span class="micro"><i></i> LIVE RENDER</span>
+          </div>
+          <div class="viewport">
+            <canvas
+              id="view"
+              tabindex="0"
+              aria-label="Generated 3D landscape. Click to explore."
+            ></canvas>
+            <div class="scenehead">
+              <span class="sceneindex">FIELD SITE &nbsp;/&nbsp; 001</span>
+              <h3>Caldera Highlands</h3>
+            </div>
+            <div class="compass"><span>▲</span><strong id="heading">NW</strong></div>
+            <div id="crosshair" aria-hidden="true">+</div>
+            <div id="lookHint" role="status">Click canvas to look around (ESC to unlock)</div>
+            <div class="viewportfoot">
+              <button id="explore">◎ &nbsp; Enter first-person</button
+              ><span id="position">X 0 &nbsp; Y 0 &nbsp; Z 0</span>
+            </div>
+            <div id="loading" role="status">Generating landscape…</div>
+          </div>
+          <div class="scenefooter">
+            <div>
+              <span class="tinykey">W</span><span class="tinykey">A</span
+              ><span class="tinykey">S</span><span class="tinykey">D</span> Move
+            </div>
+            <div><span class="tinykey">⇧</span> Sprint</div>
+            <div><span class="tinykey">Space</span> Jump</div>
+            <div><span class="tinykey">Esc</span> Release</div>
+          </div>
+        </section>
+        <aside class="card inspector">
+          <div class="cardhead">
+            <h2><span class="sliders">☷</span> Inspector</h2>
+            <span class="micro">CONFIG</span>
+          </div>
+          <div class="tabs" role="group" aria-label="Inspector section">
+            <button id="generationTab" aria-pressed="true">Generation</button
+            ><button id="physicsTab" aria-pressed="false">Physics</button>
+          </div>
+          <div id="generationPane" class="pane">
+            <div class="sectiontitle">
+              <h4>Algorithm layers</h4>
+              <span>05</span>
+            </div>
+            <div id="layers"></div>
+            <label class="world-seed">World seed <input id="worldSeed" spellcheck="false" /></label>
+          </div>
+          <div id="physicsPane" class="pane" hidden>
+            <div class="sectiontitle">
+              <h4>Dynamic objects</h4>
+              <span id="bodyCount">00</span>
+            </div>
+            <div class="pair">
+              <button id="sphere">Spawn sphere</button><button id="box">Spawn box</button>
+            </div>
+            <label class="rowlabel">Collider wireframes <input id="wire" type="checkbox" /></label
+            ><label class="rowlabel"
+              >Look sensitivity
+              <input type="range" id="sensitivity" min="1" max="6" step=".25" value="2" /></label
+            ><button id="mode" class="wide">Switch to first-person</button>
+          </div>
+          <div class="epoch">
+            <div class="sectiontitle">
+              <h4>Epoch timeline</h4>
+              <output id="epochValue">T + 000</output>
+            </div>
+            <input type="range" aria-label="Epoch time" id="timeline" min="0" max="999" value="0" />
+            <div class="rangelabel"><span>000</span><span>999</span></div>
+            <div class="pair">
+              <button id="back">‹ &nbsp; Previous</button><button id="next">Next &nbsp; ›</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <section class="metrics card" aria-label="Live statistics">
+        <div>
+          <small>RENDERER</small><strong><i></i> WebGL <em>2.0</em></strong>
+        </div>
+        <div>
+          <small>FRAME RATE</small><strong><span id="fps">—</span> <em>FPS</em></strong>
+        </div>
+        <div><small>ACTIVE CHUNKS</small><strong id="chunks">—</strong></div>
+        <div>
+          <small>PHYSICS STEP</small><strong>60 <em>Hz</em></strong>
+        </div>
+        <div><small>CAMERA MODE</small><strong id="cameraMode">Free-fly</strong></div>
+      </section>
+      <footer>
+        <span>STRATA &nbsp;/&nbsp; PROCEDURAL SYSTEMS</span
+        ><span id="notice" role="status">Local simulation</span>
+      </footer>
+    </main>
+    <dialog id="help">
+      <div class="sectiontitle">
+        <h2>Field guide</h2>
+        <button id="closeGuide" aria-label="Close guide">×</button>
+      </div>
+      <p>
+        Explore the alpine basin in first-person or survey it from above. Click the landscape to
+        capture your mouse.
+      </p>
+      <dl>
+        <dt>WASD / Arrows</dt>
+        <dd>Move</dd>
+        <dt>Mouse</dt>
+        <dd>Look around</dd>
+        <dt>Shift / Space</dt>
+        <dd>Sprint / jump</dd>
+        <dt>Space / C</dt>
+        <dd>Ascend / descend in fly mode</dd>
+        <dt>F / Esc</dt>
+        <dd>Switch camera / release mouse</dd>
+      </dl>
+      <p>
+        Edit a seed and press Enter to rebuild that layer. Use the timeline to revisit a world
+        epoch. Spawn objects and inspect collisions in the Physics tab.
+      </p>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

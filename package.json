@@ -1,0 +1,8 @@
+{
+  "name": "strata-field-engine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/determinism.test.js"
+  }
+}

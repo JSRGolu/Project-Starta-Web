@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Strata engine tests</title>
+  <h1>Engine verification</h1>
+  <pre>Running…</pre>
+  <script type="module">
+    import("./determinism.test.js").catch((error) => {
+      document.querySelector("pre").textContent = error.stack;
+      throw error;
+    });
+  </script>
+</html>
